@@ -5,32 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
-const projects = [
-    {
-        title: "E-Commerce Platform",
-        category: "Web Design / React",
-        image: "/images/ecommerce.png",
-        link: "https://e-commerce-website-iota-flame-35.vercel.app/",
-    },
-    {
-        title: "Finance Tracker",
-        category: "Web App / Dashboard",
-        image: "/images/finance.png",
-        link: "https://finance-tracker-rust-eight.vercel.app/",
-    },
-    {
-        title: "Family Restaurant",
-        category: "Brand Website",
-        image: "/images/restaurant.png",
-        link: "https://family-resturant.vercel.app/",
-    },
-    {
-        title: "Urban Cafe",
-        category: "Web Design",
-        image: "/images/cafe.png",
-        link: "https://cafe-website-orcin.vercel.app/",
-    },
-];
+import { projects } from '@/data/projects';
 
 export default function Work() {
     return (
@@ -56,18 +31,18 @@ export default function Work() {
                     </Link>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                <div className="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-12">
                     {projects.map((project, index) => (
                         <motion.div
                             key={index}
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: index * 0.2 }}
+                            transition={{ duration: 0.8, delay: index * 0.1 }}
                             className={`group ${index % 2 === 1 ? 'md:mt-24' : ''}`}
                         >
                             <Link href={project.link} target="_blank" className="block">
-                                <div className="relative aspect-[4/3] rounded-md overflow-hidden mb-6 bg-card border border-white/5 group-hover:border-accent/20 transition-colors">
+                                <div className="relative aspect-[4/3] rounded-md overflow-hidden mb-3 md:mb-6 bg-card border border-white/5 group-hover:border-accent/20 transition-colors">
                                     <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10 duration-500" />
                                     <Image
                                         src={project.image}
@@ -79,14 +54,14 @@ export default function Work() {
 
                                 <div className="flex justify-between items-start">
                                     <div>
-                                        <h3 className="text-2xl font-serif font-medium mb-1 group-hover:text-accent transition-colors">
+                                        <h3 className="text-base md:text-2xl font-serif font-medium mb-1 group-hover:text-accent transition-colors line-clamp-1">
                                             {project.title}
                                         </h3>
-                                        <p className="text-sm text-muted uppercase tracking-wider">
+                                        <p className="text-[10px] md:text-sm text-muted uppercase tracking-wider line-clamp-1">
                                             {project.category}
                                         </p>
                                     </div>
-                                    <div className="p-2 rounded-full border border-white/10 group-hover:bg-accent group-hover:text-black group-hover:border-transparent transition-all duration-300">
+                                    <div className="hidden md:block p-2 rounded-full border border-white/10 group-hover:bg-accent group-hover:text-black group-hover:border-transparent transition-all duration-300">
                                         <ArrowUpRight className="w-5 h-5" />
                                     </div>
                                 </div>
